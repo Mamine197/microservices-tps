@@ -1,0 +1,58 @@
+services:
+  consul:
+    image: hashicorp/consul:1.18
+    ports:
+      - "8500:8500"
+    command: agent -server -ui -node=server-1 -bootstrap-expect=1 -client=0.0.0.0
+
+  mysql-client:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: clientservicedb
+    ports:
+      - "3307:3306"
+
+  mysql-car:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: carservicedb
+    ports:
+      - "3308:3306"
+
+  service-client:
+    build: ./service-client
+    ports:
+      - "8081:8081"
+    depends_on:
+      - consul
+      - mysql-client
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      SPRING_CLOUD_CONSUL_PORT: 8500
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-client:3306/clientservicedb?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_PASSWORD: root
+
+  service-car:
+    build: ./service-car
+    ports:
+      - "8082:8082"
+    depends_on:
+      - consul
+      - mysql-car
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      SPRING_CLOUD_CONSUL_PORT: 8500
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-car:3306/carservicedb?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_PASSWORD: root
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8888:8888"
+    depends_on:
+      - consul
+    environment:
+      SPRING_CLOUD_CONSUL_HOST: consul
+      SPRING_CLOUD_CONSUL_PORT: 8500

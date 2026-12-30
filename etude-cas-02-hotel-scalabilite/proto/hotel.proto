@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package hotel;
+
+message Client {
+  int64 id = 1;
+  string nom = 2;
+  string prenom = 3;
+  string email = 4;
+  string telephone = 5;
+}
+
+message Chambre {
+  int64 id = 1;
+  string type = 2;
+  double prix = 3;
+  bool disponible = 4;
+}
+
+message Reservation {
+  int64 id = 1;
+  Client client = 2;
+  Chambre chambre = 3;
+  string dateDebut = 4;
+  string dateFin = 5;
+  string preferences = 6;
+}
+
+message CreateReservationRequest {
+  int64 clientId = 1;
+  int64 chambreId = 2;
+  string dateDebut = 3;
+  string dateFin = 4;
+  string preferences = 5;
+}
+
+message ReservationIdRequest {
+  int64 id = 1;
+}
+
+service HotelReservationService {
+  rpc CreateReservation(CreateReservationRequest) returns (Reservation);
+  rpc GetReservation(ReservationIdRequest) returns (Reservation);
+  rpc DeleteReservation(ReservationIdRequest) returns (Reservation);
+}

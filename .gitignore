@@ -1,0 +1,31 @@
+# Maven / Gradle / Java
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Node.js / React / Angular
+node_modules/
+dist/
+.next/
+npm-debug.log*
+
+# Android
+local.properties
+.cxx/
+captures/
+*.apk
+*.aab
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

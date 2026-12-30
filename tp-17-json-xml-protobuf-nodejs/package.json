@@ -1,0 +1,13 @@
+{
+  "name": "json-xml-protobuf-lab",
+  "version": "1.0.0",
+  "description": "Comparaison JSON, XML et Protobuf avec Node.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "protobufjs": "^7.2.6",
+    "xml-js": "^1.6.11"
+  }
+}

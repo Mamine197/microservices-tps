@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS client (
+    id BIGSERIAL PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    telephone VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS chambre (
+    id BIGSERIAL PRIMARY KEY,
+    type VARCHAR(50) NOT NULL,
+    prix NUMERIC(10,2) NOT NULL,
+    disponible BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS reservation (
+    id BIGSERIAL PRIMARY KEY,
+    client_id BIGINT NOT NULL REFERENCES client(id),
+    chambre_id BIGINT NOT NULL REFERENCES chambre(id),
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    preferences TEXT
+);
